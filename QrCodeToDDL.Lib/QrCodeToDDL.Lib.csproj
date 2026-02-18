@@ -1,0 +1,59 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Version>$(VersionPrefix)</Version>
+    <AssemblyVersion>1.0.1</AssemblyVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="QrCodeInvoiceMapper.cs" />
+    <Compile Remove="Models\BillToEntity.cs" />
+    <Compile Remove="Models\BillToParty.cs" />
+    <Compile Remove="Models\DiscountSettings.cs" />
+    <Compile Remove="Models\Entity.cs" />
+    <Compile Remove="Models\EntityObject.cs" />
+    <Compile Remove="Models\FishDetails.cs" />
+    <Compile Remove="Models\QrCode\BinaryDocumentFormat.cs" />
+    <Compile Remove="Models\QrCode\DocumentReferences.cs" />
+    <Compile Remove="Models\QrCode\DocumentTotals.cs" />
+    <Compile Remove="Models\QrCode\MetaInfo.cs" />
+    <Compile Remove="Models\QrCode\PartyInformation.cs" />
+    <Compile Remove="Models\QrCode\PaymentMethod.cs" />
+    <Compile Remove="Models\QrCode\PaymentTerms.cs" />
+    <Compile Remove="Models\Taxis.cs" />
+    <Compile Remove="Models\TransactionID.cs" />
+    <Compile Remove="Parsers\QrCodeInvoiceReverseParser .cs" />
+    <Compile Remove="Parsers\QrCodeOrderReverseParser.cs" />
+    <Compile Remove="Parsers\QrCodeReverseParser.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="nugetPackagePush.cmd" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Validation\" />
+  </ItemGroup>
+
+</Project>
