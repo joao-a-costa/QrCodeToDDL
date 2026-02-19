@@ -457,5 +457,8 @@ namespace QrCodeToDDL.Lib.Models
 
         [JsonProperty("Notes")]
         public List<string> DetailNotes;
+
+        [JsonProperty("TaxCode")]
+        public string TaxCode;
     }
 }

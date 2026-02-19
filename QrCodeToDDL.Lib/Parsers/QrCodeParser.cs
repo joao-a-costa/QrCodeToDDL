@@ -31,9 +31,9 @@ namespace QrCodeToDDL.Lib.Parsers
 
             // --- Parties ---
             if (fields.TryGetValue("A", out var nifEmitente))
-                item.SupplierParty = new Party { FederalTaxID = nifEmitente };
-            if (fields.TryGetValue("B", out var nifAdquirente))
-                item.Party = new Party { FederalTaxID = nifAdquirente };
+                item.PartyFederalTaxID = nifEmitente;
+            //if (fields.TryGetValue("B", out var nifAdquirente))
+            //    item.Party = new Party { FederalTaxID = nifAdquirente };
             if (fields.TryGetValue("C", out var paisAdquirente))
             {
                 if (item.Party == null) item.Party = new Party();
@@ -54,72 +54,110 @@ namespace QrCodeToDDL.Lib.Parsers
                 item.ATCUD = atcud;
 
             // --- Fiscal region fields (I*, J*, K*) ---
-            var taxes = new List<TaxValue>();
-            void AddTax(string prefix, string region)
-            {
-                double ParseField(string code)
-                    => fields.TryGetValue(code, out var v) && double.TryParse(v, NumberStyles.Any, CultureInfo.InvariantCulture, out var d) ? d : 0.0;
-                // Reduced
-                if (fields.ContainsKey(prefix + "3") || fields.ContainsKey(prefix + "4"))
-                {
-                    taxes.Add(new TaxValue {
-                        TaxGroupId = region,
-                        TaxCode = "RED",
-                        TotalNetChargeableAmount = ParseField(prefix + "3"),
-                        TotalTaxAmount = ParseField(prefix + "4")
-                    });
-                }
-                // Intermediate
-                if (fields.ContainsKey(prefix + "5") || fields.ContainsKey(prefix + "6"))
-                {
-                    taxes.Add(new TaxValue {
-                        TaxGroupId = region,
-                        TaxCode = "INT",
-                        TotalNetChargeableAmount = ParseField(prefix + "5"),
-                        TotalTaxAmount = ParseField(prefix + "6")
-                    });
-                }
-                // Normal
-                if (fields.ContainsKey(prefix + "7") || fields.ContainsKey(prefix + "8"))
-                {
-                    taxes.Add(new TaxValue {
-                        TaxGroupId = region,
-                        TaxCode = "NOR",
-                        TotalNetChargeableAmount = ParseField(prefix + "7"),
-                        TotalTaxAmount = ParseField(prefix + "8")
-                    });
-                }
-                // Isenta
-                if (fields.ContainsKey(prefix + "2"))
-                {
-                    taxes.Add(new TaxValue {
-                        TaxGroupId = region,
-                        TaxCode = "ISE",
-                        TotalNetChargeableAmount = ParseField(prefix + "2"),
-                        TotalTaxAmount = 0
-                    });
-                }
-            }
-            if (fields.TryGetValue("I1", out var i1)) AddTax("I", i1);
-            if (fields.TryGetValue("J1", out var j1)) AddTax("J", j1);
-            if (fields.TryGetValue("K1", out var k1)) AddTax("K", k1);
+            //var taxes = new List<TaxValue>();
+            //void AddTax(string prefix, string region)
+            //{
+            //    double ParseField(string code)
+            //        => fields.TryGetValue(code, out var v) && double.TryParse(v, NumberStyles.Any, CultureInfo.InvariantCulture, out var d) ? d : 0.0;
+            //    // Reduced
+            //    if (fields.ContainsKey(prefix + "3") || fields.ContainsKey(prefix + "4"))
+            //    {
+            //        taxes.Add(new TaxValue {
+            //            TaxGroupId = region,
+            //            TaxCode = "RED",
+            //            TotalNetChargeableAmount = ParseField(prefix + "3"),
+            //            TotalTaxAmount = ParseField(prefix + "4"),
 
-            // --- Other taxes ---
-            if (fields.TryGetValue("L", out var l) && double.TryParse(l, NumberStyles.Any, CultureInfo.InvariantCulture, out var lval))
+            //        });
+            //    }
+            //    // Intermediate
+            //    if (fields.ContainsKey(prefix + "5") || fields.ContainsKey(prefix + "6"))
+            //    {
+            //        taxes.Add(new TaxValue {
+            //            TaxGroupId = region,
+            //            TaxCode = "INT",
+            //            TotalNetChargeableAmount = ParseField(prefix + "5"),
+            //            TotalTaxAmount = ParseField(prefix + "6")
+            //        });
+            //    }
+            //    // Normal
+            //    if (fields.ContainsKey(prefix + "7") || fields.ContainsKey(prefix + "8"))
+            //    {
+            //        taxes.Add(new TaxValue {
+            //            TaxGroupId = region,
+            //            TaxCode = "NOR",
+            //            TotalNetChargeableAmount = ParseField(prefix + "7"),
+            //            TotalTaxAmount = ParseField(prefix + "8")
+            //        });
+            //    }
+            //    // Isenta
+            //    if (fields.ContainsKey(prefix + "2"))
+            //    {
+            //        taxes.Add(new TaxValue {
+            //            TaxGroupId = region,
+            //            TaxCode = "ISE",
+            //            TotalNetChargeableAmount = ParseField(prefix + "2"),
+            //            TotalTaxAmount = 0
+            //        });
+            //    }
+            //}
+            //if (fields.TryGetValue("I1", out var i1)) AddTax("I", i1);
+            //if (fields.TryGetValue("J1", out var j1)) AddTax("J", j1);
+            //if (fields.TryGetValue("K1", out var k1)) AddTax("K", k1);
+
+            //// --- Other taxes ---
+            //if (fields.TryGetValue("L", out var l) && double.TryParse(l, NumberStyles.Any, CultureInfo.InvariantCulture, out var lval))
+            //{
+            //    taxes.Add(new TaxValue { TaxGroupId = "OUT", TaxCode = "NSNT", TotalNetChargeableAmount = lval, TotalTaxAmount = 0 });
+            //}
+            //if (fields.TryGetValue("M", out var m) && double.TryParse(m, NumberStyles.Any, CultureInfo.InvariantCulture, out var mval))
+            //{
+            //    taxes.Add(new TaxValue { TaxGroupId = "OUT", TaxCode = "IS", TotalNetChargeableAmount = mval, TotalTaxAmount = 0 });
+            //}
+            //item.Taxes = taxes;
+
+            if (fields.TryGetValue("I2", out var I2) && double.TryParse(I2, NumberStyles.Any, CultureInfo.InvariantCulture, out double I2Parsed))
             {
-                taxes.Add(new TaxValue { TaxGroupId = "OUT", TaxCode = "NSNT", TotalNetChargeableAmount = lval, TotalTaxAmount = 0 });
+                item.Details.Add(new Detail
+                {
+                    Quantity = 1,
+                    UnitPrice = I2Parsed,
+                    TaxCode = "ISE"
+                });
             }
-            if (fields.TryGetValue("M", out var m) && double.TryParse(m, NumberStyles.Any, CultureInfo.InvariantCulture, out var mval))
+            if (fields.TryGetValue("I3", out var I3) && double.TryParse(I3, NumberStyles.Any, CultureInfo.InvariantCulture, out double I3Parsed))
             {
-                taxes.Add(new TaxValue { TaxGroupId = "OUT", TaxCode = "IS", TotalNetChargeableAmount = mval, TotalTaxAmount = 0 });
+                item.Details.Add(new Detail
+                {
+                    Quantity = 1,
+                    UnitPrice = I3Parsed,
+                    TaxCode = "RED"
+                });
             }
-            item.Taxes = taxes;
+            if (fields.TryGetValue("I5", out var I5) && double.TryParse(I5, NumberStyles.Any, CultureInfo.InvariantCulture, out double I5Parsed))
+            {
+                item.Details.Add(new Detail
+                {
+                    Quantity = 1,
+                    UnitPrice = I5Parsed,
+                    TaxCode = "INT"
+                });
+            }
+            if (fields.TryGetValue("I7", out var I7) && double.TryParse(I7, NumberStyles.Any, CultureInfo.InvariantCulture, out double I7Parsed))
+            {
+                item.Details.Add(new Detail
+                {
+                    Quantity = 1,
+                    UnitPrice = I7Parsed,
+                    TaxCode = "NOR"
+                });
+            }
 
             // --- Totals ---
             if (fields.TryGetValue("N", out var totalImpostos) && double.TryParse(totalImpostos, NumberStyles.Any, CultureInfo.InvariantCulture, out var n))
                 item.TotalTaxAmount = n;
             if (fields.TryGetValue("O", out var totalDoc) && double.TryParse(totalDoc, NumberStyles.Any, CultureInfo.InvariantCulture, out var o))
-                item.TotalTransactionAmount = o;
+                item.TotalAmount = o;
             if (fields.TryGetValue("P", out var p) && double.TryParse(p, NumberStyles.Any, CultureInfo.InvariantCulture, out var pval))
                 item.TotalRetentionAmount = pval;
 

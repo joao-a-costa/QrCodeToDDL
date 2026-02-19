@@ -219,7 +219,7 @@ namespace QrCodeToDDL.Lib.Models
         public IEnumerable<TaxValue> Taxes { get; set; }
 
         [JsonProperty("Details")]
-        public List<Detail> Details;
+        public List<Detail> Details { get; set; } = new List<Detail>();
 
         [JsonProperty("LedgerAccount")]
         public System.Collections.Generic.List<object> LedgerAccount;
